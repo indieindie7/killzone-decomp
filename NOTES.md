@@ -16,6 +16,15 @@
 - `dedupnames.py` made names unique across slices (98 cross-slice duplicates got _2.. suffixes) and confirmed every FUN_ address is covered (0 missing, no gap pass needed).
 - ApplyNames (hand mode, USER_DEFINED): 16,544 named; export `ghidra/funcinfo_SCUS.tsv`: 16,608 functions, 0 FUN_, 4,798 provisional.
 
+## Names with outside evidence (2026-12-23)
+789 names in `ghidra/hand_SCUS.txt` replaced (232 of them were provisional); the old name is kept in the comment as "(was X)", and the comment starts with the kind of evidence. No line was added or removed and names are still unique.
+- **Script methods (426).** Every reflected class registers its methods through 0x00182b48: a2 = method name, a3 = 8-byte member pointer `{s16 this delta, s16 vtable index, u32 function}`. `tools/scriptbinds.py <SCUS_974.02>` reads these calls from the ELF; the result is `ghidra/methods_SCUS.tsv` (691 registrations, 686 functions). These are the engine's own names. 246 of the functions have no entry in `hand_SCUS.txt` (Ghidra did not make a function there, nothing calls them directly); the table has their addresses.
+- **Registering functions (13).** Renamed to `<Class>_RegisterMethods` only where the old name did not already give the class.
+- **SDK (304).** Signature matches from the PS2Recomp analyzer (libkernel, libmc, libmpeg, libipu, libpad, newlib, libgcc). Left out: functions under 32 bytes and signatures that matched twice. These are matches, not proof.
+- **Syscall stubs (34).** Named from the number in the stub (`addiu v1, N; syscall; jr ra`). `_LoadExecPS2` and `_iWakeupThread` keep the underscore because libkernel wraps them.
+- **Engine (12).** Renderer, movie, pad and timing functions whose behaviour was checked by hooking them in a running static recompilation of the game.
+- `funcinfo_SCUS.tsv` is not re-exported: it still has the old names until ApplyNames is run again.
+
 ## Next
 - Round 2: every provisional name re-read with its callers (`tools/provctx.py` builds the contexts, prompt `ghidra/review/prompt_r1_kz.txt`, verdict lines `<PROG> 0x<addr> <old> CONFIRM|RENAME|UNSURE <new> <reason>`, applied with `tools/srprovapply.py`), then re-apply and re-export.
 - The four .REL overlays (BLGFX, NETWORK, ONLINE, DNASMC) and LOADER.ELF.

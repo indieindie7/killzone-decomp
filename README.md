@@ -23,10 +23,11 @@ no game text, no Ghidra database. You need your own copy of the game to use any 
 |---|---|
 | `NOTES.md` | ELF layout, Ghidra setup, the naming round, what comes next |
 | `ghidra/hand_SCUS.txt` | hand names: `0x<addr> func <name> hand <comment>` (apply with ApplyNames.java from the Scorcher / AMOK repos, hand mode) |
+| `ghidra/methods_SCUS.tsv` | the engine's own script method names: function, class, method, registering function (from `tools/scriptbinds.py`) |
 | `ghidra/funcinfo_SCUS.tsv` | per-function export: `F` address name source size, `C` callees (string rows removed) |
 | `ghidra/naming/prompt_r1.txt`, `ghidra/review/` | the round-1 naming prompt and the provisional-review prompt |
 | `ghidra/scripts/` | `CsDumpAll.java` (decompile dump with headers), `SeedMipsBlocks.java` |
-| `tools/` | `elfinfo.py`, `fihints.py` + `injecthints.py` (size/callee/string hints into the dump), `trimdump.py`, `slice.py`, `dedupnames.py`, `provctx.py` (review contexts with callers), `srprovapply.py` (apply review verdicts), `pubfuncinfo.py` |
+| `tools/` | `elfinfo.py`, `fihints.py` + `injecthints.py` (size/callee/string hints into the dump), `trimdump.py`, `slice.py`, `dedupnames.py`, `provctx.py` (review contexts with callers), `srprovapply.py` (apply review verdicts), `pubfuncinfo.py`, `scriptbinds.py` (script methods from the ELF) |
 
 ## Licence
 
